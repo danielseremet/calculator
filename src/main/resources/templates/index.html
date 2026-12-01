@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 80px 20px;
+            background: #f4f4f2;
+            color: #222;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .box {
+            max-width: 460px;
+            margin: 0 auto;
+            padding: 24px 28px 28px;
+            background: #fff;
+            border: 1px solid #d6d6d2;
+            border-radius: 3px;
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            font-size: 22px;
+        }
+
+        p {
+            margin: 0 0 18px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        form {
+            display: flex;
+            gap: 8px;
+        }
+
+        input {
+            flex: 1;
+            padding: 9px 10px;
+            font-size: 16px;
+            font-family: Consolas, "Courier New", monospace;
+            border: 1px solid #b8b8b4;
+            border-radius: 2px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2f6db5;
+        }
+
+        button {
+            padding: 9px 20px;
+            font-size: 16px;
+            color: #fff;
+            background: #2f6db5;
+            border: 1px solid #285e9c;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #285e9c;
+        }
+
+        #result {
+            display: none;
+            margin-top: 16px;
+            padding: 10px 12px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 18px;
+            background: #f1f6fc;
+            border: 1px solid #c7d9ee;
+            border-left: 3px solid #2f6db5;
+            border-radius: 2px;
+        }
+
+        .break-link {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 9px 20px;
+            font-size: 15px;
+            color: #2f6db5;
+            background: #fff;
+            border: 1px solid #2f6db5;
+            border-radius: 2px;
+            text-decoration: none;
+        }
+
+        .break-link:hover {
+            color: #fff;
+            background: #2f6db5;
+        }
+
+        #result.error {
+            background: #fdf2f2;
+            border-color: #f0caca;
+            border-left-color: #c0392b;
+            color: #a12a1f;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Calculator</h1>
+    <p>Enter an expression using + - * / and parentheses.</p>
+
+    <form id="calc-form" th:action="@{/calc}" method="get">
+        <input type="text" name="request" placeholder="1+2/3+4*(54-3)" required autofocus>
+        <button type="submit">Calculate</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<a class="break-link" th:href="@{/recreate}" href="/recreate">Take a break</a>
+
+<script>
+    const form = document.getElementById('calc-form');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();                                  // stop the page change
+
+        const url = form.action + '?' + new URLSearchParams(new FormData(form));
+        try {
+            const response = await fetch(url);
+            const text = await response.text();
+            result.className = response.ok ? '' : 'error';
+            result.textContent = response.ok ? text : ('Error ' + response.status + ': ' + text);
+        } catch (err) {
+            result.className = 'error';r
+            result.textContent = 'Server unreachable';
+        }
+        result.style.display = 'block';
+    });
+</script>
+
+</body>
+</html>

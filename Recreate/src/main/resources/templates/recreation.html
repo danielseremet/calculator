@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recreational Page</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            background: #9fd6f5;
+        }
+
+        /* blurred copy stretched over the whole screen, fills the empty sides */
+        .bg-fill {
+            position: fixed;
+            inset: -40px;
+            width: calc(100% + 80px);
+            height: calc(100% + 80px);
+            object-fit: cover;
+            filter: blur(28px) brightness(1.05);
+        }
+
+        /* the full, sharp picture: always fully visible, never cropped */
+        .bg-main {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            height: 100%;
+            max-width: 100%;
+            transform: translateX(-50%);
+            object-fit: contain;
+        }
+
+        /* meme-style text: top text over the rainbow, bottom text over the grass */
+        .text {
+            position: fixed;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            margin: 0;
+            padding: 0 16px;
+            text-align: center;
+            font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive;
+            font-weight: 900;
+            color: #000;
+            /* white halo so black text stays readable on any part of the picture */
+            text-shadow:
+                    -3px -3px 0 #fff,  3px -3px 0 #fff,
+                    -3px  3px 0 #fff,  3px  3px 0 #fff,
+                    0   -3px 0 #fff,  0    3px 0 #fff,
+                    -3px  0   0 #fff,  3px  0   0 #fff;
+        }
+
+        h1.text {
+            top: 2vh;
+            font-size: clamp(36px, 6.2vh, 76px);
+            line-height: 1.05;
+        }
+
+        .bottom {
+            bottom: 3vh;
+        }
+
+        .bottom p {
+            margin: 0 0 12px;
+            font-size: clamp(22px, 4.2vh, 40px);
+        }
+
+        .back {
+            display: inline-block;
+            padding: 8px 20px;
+            font-size: 17px;
+            color: #000;
+            text-shadow: none;
+            text-decoration: none;
+            background: #fff;
+            border-radius: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<img class="bg-fill" th:src="@{/images/sunshine.jpg}" src="../static/images/sunshine.jpg" alt="">
+<img class="bg-main" th:src="@{/images/sunshine.jpg}" src="../static/images/sunshine.jpg"
+     alt="Hamster riding a unicorn under a rainbow">
+
+<h1 class="text">Recreational Page</h1>
+
+<div class="text bottom">
+    <p>Take a break from calculating</p>
+    <a class="back" th:href="@{/}" href="/">Back to calculating</a>
+</div>
+
+</body>
+</html>
