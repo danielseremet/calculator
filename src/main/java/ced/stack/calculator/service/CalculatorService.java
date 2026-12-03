@@ -40,6 +40,8 @@ public class CalculatorService {
             result.set(result.indexOf(result.getFirst()), initOperator + result.getFirst());
             log.info("rezolved = {}", result.getFirst());
 
+            result = calculatePriorityFirst(result, ptExpression);
+
             String resolved = initOperator.isEmpty() ?
                     calcList(result, false) :
                     calcList(result, true);
