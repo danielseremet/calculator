@@ -37,10 +37,10 @@ public class CalculatorService {
             ptExpression = ptExpression.replaceFirst("\\((.*)\\)", "$1");
             List<String> result = new ArrayList<>(arrangeAndSimplify(ptExpression).stream()
                     .map(this::resolveBrackets).toList());
+            result = calculatePriorityFirst(result, ptExpression);
+
             result.set(result.indexOf(result.getFirst()), initOperator + result.getFirst());
             log.info("rezolved = {}", result.getFirst());
-
-            result = calculatePriorityFirst(result, ptExpression);
 
             String resolved = initOperator.isEmpty() ?
                     calcList(result, false) :
